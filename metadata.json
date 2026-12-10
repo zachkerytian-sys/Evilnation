@@ -1,0 +1,6 @@
+{
+  "name": "EVIL NATION — Clan HQ & Teamfight Scrimmage Hub",
+  "description": "Official Evil Nation command roster, division leaders, moderators, major sponsors, Teamfight squads, and Fighting Field scrimmage scheduling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

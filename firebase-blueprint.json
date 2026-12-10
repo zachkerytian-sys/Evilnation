@@ -1,0 +1,565 @@
+{
+  "entities": {
+    "ScrimmageSchedule": {
+      "title": "ScrimmageSchedule",
+      "description": "A scheduled or requested Evil Nation Teamfight scrimmage match on Fighting Field maps.",
+      "type": "object",
+      "properties": {
+        "crew": {
+          "type": "string",
+          "description": "Opposing crew or clan name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contactPersonName": {
+          "type": "string",
+          "description": "Display name or IGN of the opposing crew contact person.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contactPersonFb": {
+          "type": "string",
+          "description": "Facebook profile or page link of the opposing contact person.",
+          "minLength": 12,
+          "maxLength": 220,
+          "pattern": "^https://(www\\.|m\\.|web\\.)?(facebook\\.com|fb\\.com)/.+$"
+        },
+        "scheduleDate": {
+          "type": "string",
+          "description": "Scheduled date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "scheduleTime": {
+          "type": "string",
+          "description": "Scheduled match time including timezone (e.g., 20:00 PHT).",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "lineup": {
+          "type": "array",
+          "description": "List of opposing crew players for the scrimmage lineup (1 to 8 players)."
+        },
+        "evilSquad": {
+          "type": "string",
+          "description": "Target Evil Nation Teamfight squad for the scrimmage.",
+          "enum": [
+            "SUPERTEAM",
+            "MAINTEAM (BOYS)",
+            "MAINTEAM (GIRLS)",
+            "TEAM 1",
+            "TEAM 2",
+            "SUB TEAM",
+            "OPEN SQUAD"
+          ],
+          "maxLength": 30
+        },
+        "maps": {
+          "type": "string",
+          "description": "Fixed Fighting Field 3-map pool (2 games per map, 6 games total).",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "rulesAgreed": {
+          "type": "boolean",
+          "description": "Confirmation that the crew accepts all 10 Evil Nation Fighting Field scrimmage rules."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current schedule approval and match state.",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional match remarks or admin schedule notes.",
+          "maxLength": 250
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID of the authenticated user who submitted the scrimmage.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the scrimmage entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the scrimmage entry was last updated."
+        }
+      },
+      "required": [
+        "crew",
+        "contactPersonName",
+        "contactPersonFb",
+        "scheduleDate",
+        "scheduleTime",
+        "lineup",
+        "evilSquad",
+        "maps",
+        "rulesAgreed",
+        "status",
+        "notes",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamfightSquad": {
+      "title": "TeamfightSquad",
+      "description": "An official Evil Nation Teamfight player pool or active squad lineup.",
+      "type": "object",
+      "properties": {
+        "squadName": {
+          "type": "string",
+          "description": "Official squad or player pool title.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "description": "Whether this document represents a general player pool or a specific squad lineup.",
+          "enum": ["pool", "squad"],
+          "maxLength": 20
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Sort order on the Teamfight Roster section."
+        },
+        "players": {
+          "type": "array",
+          "description": "Ordered list of player IGNs in this pool or squad."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the admin who last updated this squad.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last roster update."
+        }
+      },
+      "required": [
+        "squadName",
+        "category",
+        "displayOrder",
+        "players",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "MajorSponsor": {
+      "title": "MajorSponsor",
+      "description": "An active Major Sponsor of Evil Nation (excluding EVIL NONE).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sponsor brand or supporter name.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "tier": {
+          "type": "string",
+          "description": "Sponsorship tier label.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description of the sponsor support.",
+          "maxLength": 200
+        },
+        "link": {
+          "type": "string",
+          "description": "Optional sponsor link or Facebook page.",
+          "maxLength": 220
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Display sort order in the Major Sponsors section."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the sponsor is actively displayed."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the admin who updated the sponsor.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last sponsor update."
+        }
+      },
+      "required": [
+        "name",
+        "tier",
+        "description",
+        "link",
+        "displayOrder",
+        "isActive",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin role grant record keyed by Firebase Auth UID (no PII).",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Role string.",
+          "enum": ["admin"],
+          "maxLength": 20
+        },
+        "grantedByUid": {
+          "type": "string",
+          "description": "UID of the admin who granted access.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was recorded."
+        }
+      },
+      "required": ["role", "grantedByUid", "createdAt"]
+    },
+    "MemberPhoto": {
+      "title": "MemberPhoto",
+      "description": "Portrait photo metadata for an Evil Nation member from Founder down to Teamfight players.",
+      "type": "object",
+      "properties": {
+        "ign": {
+          "type": "string",
+          "description": "Member IGN or display name.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "roleGroup": {
+          "type": "string",
+          "description": "Hierarchy category of the member.",
+          "enum": ["founder", "leadership", "division", "moderator", "boys", "girls"],
+          "maxLength": 20
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Display role or squad label.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "HTTPS URL or local /assets/aistudio/ path for the member's portrait photo.",
+          "minLength": 10,
+          "maxLength": 500,
+          "pattern": "^(https://|/assets/aistudio/).+$"
+        },
+        "caption": {
+          "type": "string",
+          "description": "Optional short caption or squad note.",
+          "maxLength": 140
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Sort order from Founder to Players."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the admin who updated this gallery photo.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last photo update."
+        }
+      },
+      "required": [
+        "ign",
+        "roleGroup",
+        "roleLabel",
+        "imageUrl",
+        "caption",
+        "displayOrder",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "CrewApplication": {
+      "title": "CrewApplication",
+      "description": "Recruitment application submitted by a prospective Evil Nation crew member.",
+      "type": "object",
+      "properties": {
+        "ign": {
+          "type": "string",
+          "description": "Applicant in-game name.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "playerId": {
+          "type": "string",
+          "description": "Applicant numeric or alphanumeric game Player ID.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "rank": {
+          "type": "string",
+          "description": "Current competitive rank.",
+          "enum": [
+            "Bronze",
+            "Silver",
+            "Gold",
+            "Platinum",
+            "Diamond",
+            "Master",
+            "Grandmaster",
+            "Legend"
+          ],
+          "maxLength": 30
+        },
+        "facebookLink": {
+          "type": "string",
+          "description": "Facebook profile URL of the applicant.",
+          "minLength": 12,
+          "maxLength": 220,
+          "pattern": "^https://(www\\.|m\\.|web\\.)?(facebook\\.com|fb\\.com)/.+$"
+        },
+        "age": {
+          "type": "number",
+          "description": "Applicant age (10 to 99)."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Applicant gender used to assign Boys or Girls Teamfight pool.",
+          "enum": ["Male", "Female"],
+          "maxLength": 10
+        },
+        "playstyle": {
+          "type": "string",
+          "description": "Primary competitive playstyle.",
+          "enum": ["CUSTOM", "RANKED", "TEAMFIGHT"],
+          "maxLength": 20
+        },
+        "availability": {
+          "type": "string",
+          "description": "Play schedule availability.",
+          "enum": ["EVERYDAY", "OTHERS"],
+          "maxLength": 20
+        },
+        "formerCrew": {
+          "type": "string",
+          "description": "Previous crew name or empty if none.",
+          "maxLength": 80
+        },
+        "accountLevel": {
+          "type": "number",
+          "description": "In-game account level (1 to 500)."
+        },
+        "hasDiscord": {
+          "type": "boolean",
+          "description": "Whether the applicant uses Discord."
+        },
+        "withMic": {
+          "type": "boolean",
+          "description": "Whether the applicant plays with microphone."
+        },
+        "accountViolations": {
+          "type": "boolean",
+          "description": "Whether the account has any violation history."
+        },
+        "cnAvailability": {
+          "type": "boolean",
+          "description": "Whether the applicant has Change Name availability."
+        },
+        "status": {
+          "type": "string",
+          "description": "Application review status.",
+          "enum": ["pending", "accepted", "declined"],
+          "maxLength": 20
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Admin review notes.",
+          "maxLength": 250
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID of the authenticated applicant.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when application was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when application was last updated."
+        }
+      },
+      "required": [
+        "ign",
+        "playerId",
+        "rank",
+        "facebookLink",
+        "age",
+        "gender",
+        "playstyle",
+        "availability",
+        "formerCrew",
+        "accountLevel",
+        "hasDiscord",
+        "withMic",
+        "accountViolations",
+        "cnAvailability",
+        "status",
+        "adminNotes",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Verified Evil Nation Teamfight match victory screenshot and stats.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Victory headline.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "opponentCrew": {
+          "type": "string",
+          "description": "Opposing crew tag.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "teamScore": {
+          "type": "string",
+          "description": "Final kill score string (e.g. 18 - 15).",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "roundsScore": {
+          "type": "string",
+          "description": "Round score string (e.g. 3 - 2).",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "mvpIgn": {
+          "type": "string",
+          "description": "Match MVP player IGN.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "mvpStats": {
+          "type": "string",
+          "description": "MVP kills, assists, and damage summary.",
+          "maxLength": 100
+        },
+        "matchDate": {
+          "type": "string",
+          "description": "Match date/time label.",
+          "maxLength": 40
+        },
+        "lineup": {
+          "type": "array",
+          "description": "Evil Nation lineup for the match."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "HTTPS URL or local /assets/aistudio/ screenshot path.",
+          "minLength": 10,
+          "maxLength": 500,
+          "pattern": "^(https://|/assets/aistudio/).+$"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Display order on the Achievements page."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the admin who recorded this achievement.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when achievement was saved."
+        }
+      },
+      "required": [
+        "title",
+        "opponentCrew",
+        "teamScore",
+        "roundsScore",
+        "mvpIgn",
+        "mvpStats",
+        "matchDate",
+        "lineup",
+        "imageUrl",
+        "displayOrder",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/scrimmages/{scrimmageId}": {
+      "schema": { "$ref": "#/entities/ScrimmageSchedule" },
+      "description": "Teamfight Scrimmage Schedule entries and booking requests."
+    },
+    "/teamfightRosters/{squadId}": {
+      "schema": { "$ref": "#/entities/TeamfightSquad" },
+      "description": "Official Evil Nation Teamfight players and squad lineups."
+    },
+    "/sponsors/{sponsorId}": {
+      "schema": { "$ref": "#/entities/MajorSponsor" },
+      "description": "Active Major Sponsors displayed directly below Moderators."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit admin UID access grants without PII."
+    },
+    "/memberGallery/{memberId}": {
+      "schema": { "$ref": "#/entities/MemberPhoto" },
+      "description": "Portrait photo gallery from Evil Nation Founder down to Teamfight players."
+    },
+    "/crewApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/CrewApplication" },
+      "description": "Private Join Crew recruitment applications readable only by the applicant and Evil Nation admins."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Verified Evil Nation Teamfight match victory screenshots and scoreboards."
+    }
+  }
+}
