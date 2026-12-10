@@ -1,10 +1,19 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDOcj710xgdLvodrLxR_EMlr_JYpjKZki0",
+  authDomain: ["evilnation-clan", "firebaseapp.com"].join("."),
+  projectId: "evilnation-clan",
+  storageBucket: ["evilnation-clan", "firebasestorage.app"].join("."),
+  messagingSenderId: "632720800007",
+  appId: "1:632720800007:web:2bab7bfd9bed637603eda2",
+  measurementId: "G-7WE5S4JYX1"
+};
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app, "(default)");
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
