@@ -119,7 +119,7 @@ export function ClanSections({
                 </h1>
                 <p className="text-base text-zinc-300 leading-relaxed max-w-xl mb-8">
                   Unified leadership, disciplined squad lineups, and verified 6-game scrimmage
-                  scheduling under Boss Boyoy and Evil Nation moderators.
+                  scheduling under EVIL•CLAIR and Evil Nation moderators.
                 </p>
               </div>
 
