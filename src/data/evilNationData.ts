@@ -440,7 +440,7 @@ export const GALLERY_UPLOADED_PORTRAITS: UploadedGalleryPortrait[] = [
   { id: 'portrait-8', label: 'Evil Nation Portrait #8', imageUrl: '/assets/aistudio/8_c885a39d.jpg' },
   { id: 'portrait-9', label: 'Evil Nation Portrait #9', imageUrl: '/assets/aistudio/9_da4d266e.jpg' },
   { id: 'portrait-10', label: 'Evil Nation Portrait #10', imageUrl: '/assets/aistudio/10_c6429e2d.jpg' },
-  { id: 'portrait-11', label: 'EVIL•BOSS', imageUrl: '/assets/aistudio/BOSS_9d655425.jpg' },
+  { id: 'portrait-11', label: 'EVIL•BOSS', imageUrl: '/assets/aistudio/BOSS AMO.png' },
   { id: 'portrait-12', label: 'Evil Nation Portrait #12', imageUrl: '/assets/aistudio/12_e89bbca1.jpg' },
   { id: 'portrait-13', label: 'Evil Nation Portrait #13', imageUrl: '/assets/aistudio/13_f322b6ae.jpg' },
   { id: 'portrait-14', label: 'Evil Nation Portrait #14', imageUrl: '/assets/aistudio/14_fbd4e905.jpg' },
