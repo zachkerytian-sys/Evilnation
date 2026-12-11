@@ -464,7 +464,7 @@ export const GALLERY_UPLOADED_PORTRAITS: UploadedGalleryPortrait[] = [
 ];
 
 export const DEFAULT_MEMBER_PHOTOS: Record<string, string> = {
-  'lead-evil-boss': '/assets/aistudio/BOSS_9d655425.jpg',
+  'lead-evil-boss': '/assets/aistudio/BOSS AMO.png',
   'lead-evil-clair': '/assets/aistudio/CLAIR_1ead9c72.jpg',
   'lead-evil-tian': '/assets/aistudio/TIAN_bfce21e3.png',
   'girls-evil-clair': '/assets/aistudio/CLAIR_1ead9c72.jpg',
