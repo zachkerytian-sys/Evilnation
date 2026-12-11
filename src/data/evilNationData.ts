@@ -35,7 +35,7 @@ export const LEADERSHIP: LeadershipMember[] = [
     title: 'Boss Boyoy · Clan Founder',
     roleDetail: 'Overall Clan Commander, Scrimmage Authority & Teamfight Oversight',
     fbUrl: 'https://www.facebook.com/BossBoyoy18',
-    photoUrl: '/assets/aistudio/BOSS_9d655425.jpg',
+   photoUrl: '/assets/aistudio/BOSS AMO.png',
   },
   {
     id: 'evil-clair',
