@@ -179,7 +179,7 @@ export const OFFICIAL_TEAMFIGHT_ROSTERS: TeamfightSquadItem[] = [
     squadName: 'TEAM 1',
     category: 'squad',
     displayOrder: 4,
-    players: ['EVIL•PRIME', 'EVIL•SEEE', 'EVIL•Soap`', 'EVIL•XAB', 'EVIL•AKANE'],
+    players: ['EVIL•PRIME', 'EVIL•SEEE', 'EVIL•JOK3R`', 'EVIL•XAB', 'EVIL•AKANE'],
   },
   {
     id: 'team-2',
